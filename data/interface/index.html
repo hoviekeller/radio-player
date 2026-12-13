@@ -10,15 +10,15 @@
   </head>
   <body>
     <div class="container">
-      <div class="content">
+      <div class="content main">
         <table class="header">
           <tr>
             <td class="title">Country & Station</td>
             <td class="value">
-              <select id="countries"></select>
+              <select id="countries" aria-label="Select a country"></select>
             </td>
             <td class="value">
-              <select id="stations"></select>
+              <select id="stations" aria-label="Select a station"></select>
             </td>
             <td class="count">
               <span class="channel"></span>
@@ -27,7 +27,16 @@
           </tr>
         </table>
       </div>
-      <div class="content">
+      <div class="content main searchbox">
+        <table class="search">
+          <tr>
+            <td>
+              <input id="search" type="search" placeholder="Filter stations by name, tag or language" aria-label="Filter stations by name, tag or language">
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="content main">
         <div class="block">
           <table class="info"></table>
         </div>
@@ -51,11 +60,152 @@
           </table>
         </div>
       </div>
-      <div class="content">
+      <div class="content main">
         <table class="audio">
           <tr>
             <td>
               <audio id="player" src='' autoplay controls preload></audio>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="content settings">
+        <table class="options">
+          <tr>
+            <td class="section" colspan="2">Features</td>
+          </tr>
+          <tr>
+            <td type="name"><label for="feature-search">Search box</label></td>
+            <td type="value"><input id="feature-search" type="checkbox"></td>
+          </tr>
+          <tr>
+            <td type="name"><label for="feature-mediasession">Media controls</label></td>
+            <td type="value"><input id="feature-mediasession" type="checkbox"></td>
+          </tr>
+          <tr>
+            <td type="name"><label for="feature-copyurl">Copy URL button</label></td>
+            <td type="value"><input id="feature-copyurl" type="checkbox"></td>
+          </tr>
+          <tr>
+            <td type="name"><label for="feature-favorites">Favorites</label></td>
+            <td type="value"><button id="clear-favorites" type="button">Clear</button> <input id="feature-favorites" type="checkbox"></td>
+          </tr>
+          <tr>
+            <td type="name"><label for="feature-recent">Recently played</label></td>
+            <td type="value"><button id="clear-recent" type="button">Clear</button> <input id="feature-recent" type="checkbox"></td>
+          </tr>
+          <tr>
+            <td class="section" colspan="2">Interface</td>
+          </tr>
+          <tr>
+            <td type="name"><label for="remember-size">Remember window size &amp; position</label></td>
+            <td type="value"><input id="remember-size" type="checkbox"></td>
+          </tr>
+          <tr>
+            <td type="name"><label for="theme-mode">Theme</label></td>
+            <td type="value">
+              <select id="theme-mode">
+                <option value="auto">Auto (follow system)</option>
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td type="name"><label for="open-in">Open app in</label></td>
+            <td type="value">
+              <select id="open-in">
+                <option value="win">Window</option>
+                <option value="tab">Tab</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td type="name"><label for="reset-size">Window size</label></td>
+            <td type="value">
+              <button id="reset-size" type="button">Reset to default</button>
+            </td>
+          </tr>
+          <tr>
+            <td class="section" colspan="2">Playback</td>
+          </tr>
+          <tr>
+            <td type="name"><label for="feature-autoplay-open">Play automatically on open</label></td>
+            <td type="value"><input id="feature-autoplay-open" type="checkbox"></td>
+          </tr>
+          <tr>
+            <td type="name"><label for="feature-autoplay-country">Play automatically on country change</label></td>
+            <td type="value"><input id="feature-autoplay-country" type="checkbox"></td>
+          </tr>
+          <tr>
+            <td type="name"><label for="feature-retry">Retry failed streams once</label></td>
+            <td type="value"><input id="feature-retry" type="checkbox"></td>
+          </tr>
+          <tr>
+            <td type="name"><label for="volume-default">Default volume</label></td>
+            <td type="value">
+              <select id="volume-default">
+                <option value="0.1">10%</option>
+                <option value="0.25">25%</option>
+                <option value="0.5">50%</option>
+                <option value="0.75">75%</option>
+                <option value="1">100%</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td type="name"><label for="sleep-timer">Sleep timer</label></td>
+            <td type="value">
+              <select id="sleep-timer">
+                <option value="0">Off</option>
+                <option value="15">15 minutes</option>
+                <option value="30">30 minutes</option>
+                <option value="60">60 minutes</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td class="section" colspan="2">Lists</td>
+          </tr>
+          <tr>
+            <td type="name"><label for="recent-size">Recently played size</label></td>
+            <td type="value">
+              <select id="recent-size">
+                <option value="10">10 stations</option>
+                <option value="20">20 stations</option>
+                <option value="50">50 stations</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td type="name"><label for="fav-sort">Sort favorites by</label></td>
+            <td type="value">
+              <select id="fav-sort">
+                <option value="added">Recently added</option>
+                <option value="name">Name (A - Z)</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td class="section" colspan="2">Data</td>
+          </tr>
+          <tr>
+            <td type="name"><label for="export-data">Export data</label></td>
+            <td type="value">
+              <button id="export-data" type="button">Export</button>
+            </td>
+          </tr>
+          <tr>
+            <td type="name"><label for="import-data">Import data</label></td>
+            <td type="value">
+              <button id="import-data" type="button">Import</button>
+              <input id="import-file" type="file" accept=".json,application/json">
+            </td>
+          </tr>
+          <tr>
+            <td type="name"><label for="resetbutton">Factory reset</label></td>
+            <td type="value">
+              <button id="resetbutton" type="button">Reset to defaults</button>
             </td>
           </tr>
         </table>
@@ -74,10 +224,40 @@
               </svg>
             </td>
             <td class="dummy"></td>
+            <td class="button options toolbar" title="Settings" role="button" tabindex="0" aria-label="Settings">
+              <svg class="gear" width="15" height="15" viewBox="0 0 28 28">
+                <g transform="matrix(2.1646693,0,0,2.1646693,-1004.7755,-822.57435)">
+                  <g transform="translate(464,380)">
+                    <path d="M 5.291747 7.3914293e-06 C 5.143599 7.3914293e-06 4.9923362 0.079047754 4.9669283 0.25986233 L 4.7070734 2.0147854 C 4.3170741 2.1447853 3.8930007 2.3918547 3.6017877 2.665325 L 2.0417558 2.0147854 C 1.8467562 1.9497856 1.679114 1.996668 1.5870096 2.1447129 L 0.28683269 4.4202481 C 0.24592767 4.5195349 0.2867604 4.7161217 0.41676016 4.8100305 L 1.7819008 5.8503525 C 1.70197 6.2886408 1.709374 6.7144634 1.7819008 7.1496272 L 0.41676016 8.2549129 C 0.2867604 8.3849125 0.28679703 8.5146959 0.35179643 8.6446953 L 1.6519734 10.920231 C 1.7169742 10.985231 1.8467562 11.050195 2.0417558 10.985194 L 3.6667514 10.334655 C 3.9917509 10.594653 4.3416255 10.821626 4.7720371 10.985194 L 5.0318921 12.675154 C 5.0318921 12.805155 5.161711 12.935009 5.3567107 12.935009 L 7.9570646 12.935009 C 8.0870641 12.935009 8.2818833 12.805155 8.2818833 12.675154 L 8.5417382 10.985194 C 8.9425138 10.855195 9.3220246 10.594653 9.647024 10.334655 L 11.27202 10.985194 C 11.402018 11.050194 11.596803 10.985266 11.661802 10.855267 L 12.961979 8.5797316 C 13.026979 8.449732 13.027015 8.2549495 12.897015 8.1899492 L 11.401947 7.1496272 C 11.481867 6.7113382 11.474477 6.2855156 11.401947 5.8503525 L 12.767088 4.7450668 C 12.897089 4.615067 12.897052 4.485284 12.832051 4.3552844 L 11.531875 2.0797491 C 11.466875 2.0147493 11.337092 1.9497857 11.142092 2.0147854 L 9.5170965 2.665325 C 9.1920973 2.405326 8.8287526 2.1447853 8.4118108 2.0147854 L 8.1519558 0.32482606 C 8.1298436 0.19516072 8.0366195 7.3914293e-06 7.8921009 7.3914293e-06 L 5.291747 7.3914293e-06 z M 6.591924 4.2253569 C 7.8269211 4.2253569 8.8665569 5.2649922 8.8665569 6.4999899 C 8.8665569 7.7349872 7.8269211 8.7746228 6.591924 8.7746228 C 5.356926 8.7746228 4.3163887 7.7349872 4.3163887 6.4999899 C 4.3163887 5.2649922 5.356926 4.2253569 6.591924 4.2253569 z"/>
+                  </g>
+                </g>
+              </svg>
+              <svg class="back" width="13" height="13" viewBox="0 0 16 16">
+                <path d="M 8 0.33007812 L 7.8222656 0.50585938 L 0.33007812 8 L 8 15.669922 L 9.6347656 14.037109 L 4.7636719 9.1640625 L 15.566406 9.1640625 L 15.566406 6.8359375 L 4.7636719 6.8359375 L 9.6347656 1.9628906 L 8 0.33007812 z"/>
+              </svg>
+            </td>
             <td class="button reset" title="Reset to default">
-              <svg width="18" height="18" viewBox="0 0 48 48">
+              <svg width="20" height="20" viewBox="0 0 48 48">
                 <path d="M10 26h28v-4h-28v4zm-4 8h28v-4h-28v4zm8-20v4h28v-4h-28z"/>
                 <path d="M0 0h48v48h-48z" fill="none"/>
+              </svg>
+            </td>
+            <td class="button copy toolbar" title="Copy stream URL" role="button" tabindex="0" aria-label="Copy stream URL">
+              <svg width="16" height="16" viewBox="0 0 48 48">
+                <path d="M32 2h-24c-2.21 0-4 1.79-4 4v28h4v-28h24v-4zm6 8h-22c-2.21 0-4 1.79-4 4v28c0 2.21 1.79 4 4 4h22c2.21 0 4-1.79 4-4v-28c0-2.21-1.79-4-4-4zm0 32h-22v-28h22v28z"/>
+              </svg>
+            </td>
+            <td class="button star toolbar" title="Add to favorites" role="button" tabindex="0" aria-label="Add to favorites" disabled="">
+              <svg class="off" width="14" height="14" viewBox="0 0 32 32">
+                <path d="M 16.006239,0.65577302 C 14.998242,0.65577302 13.987787,1.1480418 13.439697,2.1299098 L 9.8010572,8.497531 2.8730202,10.134107 C 1.8700165,10.37068 1.0651139,11.119246 0.74912603,12.099622 0.41667587,13.095972 0.62123607,14.198927 1.2973587,15.003226 H 1.3014198 L 6.0730748,20.627688 5.4070736,28.091772 C 5.2913305,29.143704 5.7415928,30.185267 6.5847583,30.824817 L 6.5928802,30.828874 6.6010033,30.836996 C 7.0924968,31.192836 7.6835886,31.384362 8.2903714,31.385232 8.7074152,31.386889 9.1210093,31.298266 9.5005449,31.125328 L 15.994056,28.185178 22.49975,31.125328 C 23.442247,31.553943 24.543627,31.446955 25.383049,30.841062 L 25.38711,30.836996 C 26.254169,30.214352 26.727865,29.174968 26.62977,28.112078 L 25.96377,20.627688 30.711057,15.051957 V 15.047896 C 31.386729,14.244132 31.594861,13.144182 31.26335,12.148355 30.947995,11.166619 30.143404,10.419634 29.139458,10.182839 L 22.211418,8.5462626 18.56872,2.1299098 18.564659,2.1258486 C 18.01623,1.1457799 17.013311,0.65577279 16.006239,0.65577302 Z M 16.034666,5.399001 19.259085,11.092499 C 19.522381,11.556892 19.970451,11.890381 20.489565,12.014342 L 26.87343,13.594064 22.520056,18.767757 H 22.515995 C 22.188041,19.158763 22.028759,19.668537 22.073348,20.176919 L 22.682493,26.983125 16.773765,24.327241 C 16.272123,24.101744 15.699745,24.101744 15.198103,24.327241 L 9.4030807,26.942518 10.012228,20.136308 C 10.056816,19.627926 9.8975378,19.122213 9.5695812,18.731208 L 5.1837196,13.508784 11.510731,12.018403 C 12.03178,11.895312 12.477147,11.558241 12.741208,11.092499 Z"/>
+              </svg>
+              <svg class="on" width="14" height="14" viewBox="0 0 24 24">
+                <path d="M 13.037034,1.1929947 15.68106,6.9408782 C 15.796018,7.2857512 16.140891,7.5156666 16.485764,7.6306242 L 22.463563,8.5502856 C 23.498182,8.5502856 23.843055,9.6998623 23.153309,10.389608 L 18.784917,14.872957 C 18.555002,15.102873 18.440044,15.562703 18.440044,15.907576 L 19.474663,22.115291 C 19.589621,23.034952 18.66996,23.839656 17.865256,23.379825 L 12.462246,20.390926 C 12.117373,20.16101 11.772499,20.16101 11.427626,20.390926 L 6.024616,23.379825 C 5.2199123,23.839656 4.1852933,23.14991 4.4152086,22.115291 L 5.4498277,15.907576 C 5.5647853,15.562703 5.33487,15.102873 5.1049546,14.872957 L 0.73656319,10.389608 C 0.16177484,9.6998623 0.50664785,8.5502856 1.4263092,8.4353279 L 7.404108,7.5156666 C 7.7489811,7.5156666 8.0938541,7.1707936 8.2088117,6.8259205 L 10.852838,1.0780371 C 11.427626,0.27333336 12.577203,0.27333336 13.037034,1.1929947 Z"/>
+              </svg>
+            </td>
+            <td class="button theme toolbar" title="Dark | Light mode">
+              <svg width="12" height="12" viewBox="0 0 122.8799 122.8799">
+                <path d="M 63.550085,1.4875858 A 60.101027,60.101027 0 0 0 3.45,61.587666 60.101027,60.101027 0 0 0 63.550085,121.6899 60.101027,60.101027 0 0 0 119.56373,83.196612 50.463617,50.463617 0 0 1 102.0998,86.352622 50.463617,50.463617 0 0 1 51.637166,35.887862 50.463617,50.463617 0 0 1 65.189815,1.5691534 60.101027,60.101027 0 0 0 63.550085,1.4875858 Z"/>
               </svg>
             </td>
             <td class="button reload toolbar" title="Reload UI">
@@ -85,18 +265,13 @@
                 <path d="M281.525,228.102l104.758-78.042 c12.082-12.085,12.082-24.259,0-36.342L281.525,35.674c-3.274-2.359-7.359-3.725-11.723-3.725c-10.992,0-19.803,8.536-19.803,19.083  v35.429C144.611,86.737,59.205,172.046,59.205,277.258c0,105.396,85.672,190.793,191.248,190.793 c98.03,0,178.809-73.498,189.977-168.169c0.092-0.275,0.367-3.187,0.367-4.455c0-9.992-8.181-18.169-18.261-18.169h-45.793 c-14.993,0-26.349,10.355-27.893,18.986c-8.811,46.156-49.519,80.954-98.397,80.954c-55.329,0-100.127-44.701-100.127-99.94 c0-55.064,44.523-99.667,99.674-99.941v35.437c0,10.541,8.811,19.076,19.803,19.076C274.166,231.83,278.251,230.471,281.525,228.102 z"/>
               </svg>
             </td>
-            <td class="button theme toolbar" title="Dark | Light mode">
-              <svg width="11" height="11" viewBox="0 0 122.8799 122.8799">
-                <path d="M 63.550085,1.4875858 A 60.101027,60.101027 0 0 0 3.45,61.587666 60.101027,60.101027 0 0 0 63.550085,121.6899 60.101027,60.101027 0 0 0 119.56373,83.196612 50.463617,50.463617 0 0 1 102.0998,86.352622 50.463617,50.463617 0 0 1 51.637166,35.887862 50.463617,50.463617 0 0 1 65.189815,1.5691534 60.101027,60.101027 0 0 0 63.550085,1.4875858 Z"/>
-              </svg>						
-            </td>
             <td class="button support toolbar" title="Open support page">
               <svg width="13" height="13" viewBox="0 0 1792 1792">
                 <path d="M1088 1256v240q0 16-12 28t-28 12h-240q-16 0-28-12t-12-28v-240q0-16 12-28t28-12h240q16 0 28 12t12 28zm316-600q0 54-15.5 101t-35 76.5-55 59.5-57.5 43.5-61 35.5q-41 23-68.5 65t-27.5 67q0 17-12 32.5t-28 15.5h-240q-15 0-25.5-18.5t-10.5-37.5v-45q0-83 65-156.5t143-108.5q59-27 84-56t25-76q0-42-46.5-74t-107.5-32q-65 0-108 29-35 25-107 115-13 16-31 16-12 0-25-8l-164-125q-13-10-15.5-25t5.5-28q160-266 464-266 80 0 161 31t146 83 106 127.5 41 158.5z"/>
               </svg>
             </td>
             <td class="button donation toolbar" title="Make a donation">
-              <svg width="11" height="11" viewBox="-0.709 -11.555 141.732 141.732">
+              <svg width="12" height="12" viewBox="-0.709 -11.555 141.732 141.732">
                 <path d="M140.314,37.654C140.314,16.858,123.402,0,102.537,0c-13.744,0-25.77,7.317-32.379,18.255C63.549,7.317,51.521,0,37.777,0 C16.912,0,0,16.858,0,37.654c0,10.821,4.588,20.57,11.922,27.438h-0.01l54.084,51.584c0.992,1.188,2.48,1.945,4.148,1.945 c1.545,0,2.936-0.653,3.92-1.696l54.346-51.833h-0.016C135.729,58.225,140.314,48.476,140.314,37.654"/>
               </svg>
             </td>

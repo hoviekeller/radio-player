@@ -179,6 +179,15 @@ svg {
   max-width: calc(100vw - 425px);
 }
 
+.container .content .block .info tr td[type='value'] a {
+  color: #f1a727;
+  text-decoration: none;
+}
+
+.container .content .block .info tr td[type='value'] a:hover {
+  text-decoration: underline;
+}
+
 .container .content .block .image {
   height: 100%;
   margin: 0 auto;
@@ -301,6 +310,163 @@ svg {
 #stations {width: 250px}
 #countries {width: 250px}
 
+/*  */
+
+.container .content .search {
+  width: 100%;
+  margin: 0 auto;
+  border-spacing: 5px;
+}
+
+.container .content .search input {
+  color: #333;
+  width: 100%;
+  height: 42px;
+  outline: none;
+  font-size: 14px;
+  cursor: text;
+  background: #fff;
+  font-weight: 600;
+  text-indent: 5px;
+  font-family: monospace;
+  box-sizing: border-box;
+  border: solid 1px rgba(0, 0, 0, 0.1);
+}
+
+.container .content .options {
+  width: 100%;
+  border-spacing: 0;
+}
+
+.container .content .options tr td {
+  height: 42px;
+  padding: 0 10px;
+  border-bottom: solid 1px rgba(0, 0, 0, 0.1);
+}
+
+.container .content .options tr td.section {
+  color: #333;
+  height: 32px;
+  font-weight: 600;
+  user-select: none;
+  background-color: #f1a727;
+}
+
+.container .content .options tr td[type='name'] {
+  width: 50%;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.container .content .options tr td[type='name'] label {
+  cursor: pointer;
+  user-select: none;
+}
+
+.container .content .options tr td[type='value'] {
+  width: 50%;
+  text-align: right;
+}
+
+.container .content .options input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  vertical-align: middle;
+}
+
+.container .content .options select {
+  width: 150px;
+  height: 32px;
+}
+
+.container .content .options button {
+  color: #333;
+  height: 32px;
+  width: 150px;
+  cursor: pointer;
+  padding: 0 10px;
+  font-size: 13px;
+  font-weight: 600;
+  background: #fff;
+  font-family: monospace;
+  border: solid 1px rgba(0, 0, 0, 0.1);
+}
+
+#clear-recent,
+#clear-favorites {
+  width: 120px;
+}
+
+.container .content .options button:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+.container .content .options button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.container .content .options tr td[type='value'] input[type='checkbox'] {
+  margin-left: 5px;
+}
+
+#import-file {
+  display: none;
+}
+
+/*  */
+
+.container .content.settings {
+  display: none;
+}
+
+html[data-view='settings'] .container .content.main {
+  display: none;
+}
+
+html[data-view='settings'] .container .content.settings {
+  display: block;
+}
+
+html[data-search='off'] .container .searchbox {
+  display: none;
+}
+
+html[data-copyurl='off'] .container .footer .copy {
+  display: none;
+}
+
+html[data-star='off'] .container .footer .star {
+  display: none;
+}
+
+/*  */
+
+.container .content .footer .button .back {
+  display: none;
+}
+
+html[data-view='settings'] .container .content .footer .button.options .gear {
+  display: none;
+}
+
+html[data-view='settings'] .container .content .footer .button.options .back {
+  display: inline-block;
+}
+
+.container .content .footer .button.star .on {
+  display: none;
+}
+
+.container .content .footer .button.star[data-on] .off {
+  display: none;
+}
+
+.container .content .footer .button.star[data-on] .on {
+  display: inline-block;
+}
+
 @supports (-moz-appearance: none) {
   audio {
     height: 42px;
@@ -346,4 +512,26 @@ html[theme='dark'] .container .content .block:has(.info) {
 
 html[theme='dark'] .container .content .block .image img {
   filter: brightness(0.85);
+}
+
+html[theme='dark'] .container .content .block .info tr td[type='value'] a {
+  color: #f9a91d;
+}
+
+html[theme='dark'] .container .content .search input {
+  color: #ebebeb;
+  background-color: #1e1e1e;
+}
+
+html[theme='dark'] .container .content .options tr td {
+  border-color: rgb(255 255 255 / 15%);
+}
+
+html[theme='dark'] .container .content .options button {
+  color: #ebebeb;
+  background-color: #1e1e1e;
+}
+
+html[theme='dark'] .container .content .options button:hover {
+  background-color: rgb(255 255 255 / 10%);
 }
